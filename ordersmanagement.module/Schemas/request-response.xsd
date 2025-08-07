@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.example.org/prova1" xmlns:tns="http://www.example.org/prova1" elementFormDefault="qualified">
+
+  <!-- ELEMENTO DI INPUT -->
+<element name="Request" type="tns:RequestType"/>
+
+    <!-- ELEMENTO DI OUTPUT -->
+<element name="Response" type="tns:ResponseType"/>
+
+<complexType name="RequestType">
+	<sequence>
+		<element name="company" type="string"/>      						
+        <element name="country" type="string"/>					
+        <element name="city" type="string"/>
+	</sequence>
+</complexType>
+
+
+
+<complexType name="ResponseType">
+	<sequence>
+		<element name="status" type="string"/>      						
+        <element name="message" type="string"/>					
+        <element name="company" type="string" minOccurs="0"/>      						
+        <element name="country" type="string" minOccurs="0"/>					
+        <element name="city" type="string" minOccurs="0"/>
+        <element name="orders" maxOccurs="unbounded" minOccurs="0">
+        	<complexType>
+				<sequence>
+					<element name="id" type="integer"/>
+					<element name="type" type="string"/>      						
+        			<element name="name" type="string"/>	
+        			<element name="qty" type="integer"/>	
+				</sequence>
+			</complexType>
+		</element>
+	</sequence>
+</complexType>
+
+
+</schema>
