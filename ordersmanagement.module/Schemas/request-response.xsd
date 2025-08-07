@@ -10,7 +10,7 @@
 <complexType name="RequestType">
 	<sequence>
 		<element name="company" type="string"/>      						
-        <element name="country" type="string"/>					
+        <element name="country" type="string" minOccurs="0"/>					
         <element name="city" type="string"/>
 	</sequence>
 </complexType>

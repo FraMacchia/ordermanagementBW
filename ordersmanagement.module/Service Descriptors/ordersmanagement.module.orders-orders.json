@@ -21,20 +21,84 @@
           "in" : "body",
           "description" : "",
           "schema" : {
-            "type" : "string"
+            "$ref" : "#/definitions/Request"
           },
           "required" : true
         } ],
         "responses" : {
           "200" : {
-            "description" : "a string to be returned",
+            "description" : "a Response to be returned",
             "schema" : {
-              "type" : "string"
+              "$ref" : "#/definitions/Response"
             }
           }
         }
       }
     }
   },
-  "definitions" : { }
+  "definitions" : {
+    "Response" : {
+      "type" : "object",
+      "required" : [ "message", "status" ],
+      "properties" : {
+        "status" : {
+          "type" : "string"
+        },
+        "message" : {
+          "type" : "string"
+        },
+        "company" : {
+          "type" : "string"
+        },
+        "country" : {
+          "type" : "string"
+        },
+        "city" : {
+          "type" : "string"
+        },
+        "orders" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/orders",
+            "uniqueItems" : false
+          }
+        }
+      }
+    },
+    "Request" : {
+      "type" : "object",
+      "required" : [ "city", "company" ],
+      "properties" : {
+        "company" : {
+          "type" : "string"
+        },
+        "country" : {
+          "type" : "string"
+        },
+        "city" : {
+          "type" : "string"
+        }
+      }
+    },
+    "orders" : {
+      "type" : "object",
+      "required" : [ "qty", "name", "id", "type" ],
+      "properties" : {
+        "id" : {
+          "type" : "integer",
+          "format" : "int32"
+        },
+        "type" : {
+          "type" : "string"
+        },
+        "name" : {
+          "type" : "string"
+        },
+        "qty" : {
+          "type" : "integer",
+          "format" : "int32"
+        }
+      }
+    }
+  }
 }

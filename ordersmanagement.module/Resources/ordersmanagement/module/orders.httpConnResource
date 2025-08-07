@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<jndi:namedResource xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:httpconnector="http://xsd.tns.tibco.com/bw/models/sharedresource/httpconnector" xmlns:jndi="http://xsd.tns.tibco.com/amf/models/sharedresource/jndi" xmi:id="_LcH4cXKxEfCdg-1QLechIQ" name="ordersmanagement.module.orders" type="httpconnector:HttpConnectorConfiguration">
-  <jndi:configuration xsi:type="httpconnector:HttpConnectorConfiguration" xmi:id="_LcK7wHKxEfCdg-1QLechIQ">
-    <substitutionBindings xmi:id="_LcMJ4HKxEfCdg-1QLechIQ" template="host" propName="BW.HOST.NAME"/>
+<jndi:namedResource xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:httpconnector="http://xsd.tns.tibco.com/bw/models/sharedresource/httpconnector" xmlns:jndi="http://xsd.tns.tibco.com/amf/models/sharedresource/jndi" xmi:id="_KTQBcXOZEfCTiqoEwB6vow" name="ordersmanagement.module.orders" type="httpconnector:HttpConnectorConfiguration">
+  <jndi:configuration xsi:type="httpconnector:HttpConnectorConfiguration" xmi:id="_KTQBcnOZEfCTiqoEwB6vow">
+    <substitutionBindings xmi:id="_KTQBc3OZEfCTiqoEwB6vow" template="host" propName="BW.HOST.NAME"/>
   </jndi:configuration>
 </jndi:namedResource>

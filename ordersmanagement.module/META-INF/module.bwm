@@ -1,5 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <sca:composite xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:BW="http://xsd.tns.tibco.com/amf/models/sca/implementationtype/BW" xmlns:XMLSchema="http://www.w3.org/2001/XMLSchema" xmlns:compositeext="http://schemas.tibco.com/amx/3.0/compositeext" xmlns:rest="http://xsd.tns.tibco.com/bw/models/binding/rest" xmlns:sca="http://www.osoa.org/xmlns/sca/1.0" xmlns:scact="http://xsd.tns.tibco.com/amf/models/sca/componentType" xmlns:scaext="http://xsd.tns.tibco.com/amf/models/sca/extensions" xmi:id="_SneEIG7oEfCMvPfoQdvhqA" targetNamespace="http://tns.tibco.com/bw/composite/ordersmanagement.module" name="ordersmanagement.module" compositeext:version="1.0.0" compositeext:formatVersion="2">
+  <sca:service xmi:id="_KSWplHOZEfCTiqoEwB6vow" name="orders" promote="Componentorders/orders">
+    <sca:interface.wsdl xmi:id="_KSXQoXOZEfCTiqoEwB6vow" interface="http://xmlns.example.com/20250807161650PLT#wsdl.interface(orders)" scaext:wsdlLocation="../Processes/ordersmanagement/module/orders.bwp"/>
+    <scaext:binding xsi:type="rest:RestServiceBinding" xmi:id="_KSXQonOZEfCTiqoEwB6vow" name="RestService" path="/orders" docBasePath="http://localhost:7777/ordersmanagement.module" docResourcePath="orders" basePath="/" connector="ordersmanagement.module.orders" structuredData="true" technologyVersion="2.0" implementation="Service Descriptors/ordersmanagement.module.orders-orders.json">
+      <operation xmi:id="_KSX3sHOZEfCTiqoEwB6vow" operationName="post" nickname="post-orders" httpMethod="POST" notes="postOrders" responseStyle="element" requestStyle="element" outputPartName="Response">
+        <clientFormat>json</clientFormat>
+        <clientRequestFormat>json</clientRequestFormat>
+      </operation>
+      <parameters xmi:id="_KTR2oHOZEfCTiqoEwB6vow"/>
+      <advancedConfig xmi:id="_KSXQo3OZEfCTiqoEwB6vow" blockingQueueSize="8192"/>
+    </scaext:binding>
+    <scact:bindingAdjunct xmi:id="_KSX3sXOZEfCTiqoEwB6vow" bindingName="RestService"/>
+  </sca:service>
   <sca:property xmi:id="_Ukjb4G7oEfCMvPfoQdvhqA" name="BW.DEPLOYMENTUNIT.TYPE" type="XMLSchema:string" scalable="true"/>
   <sca:property xmi:id="_UkubAG7oEfCMvPfoQdvhqA" name="BW.APPNODE.NAME" type="XMLSchema:string" scalable="true"/>
   <sca:property xmi:id="_UkxeUG7oEfCMvPfoQdvhqA" name="BW.DEPLOYMENTUNIT.NAME" type="XMLSchema:string" scalable="true"/>
@@ -10,6 +22,12 @@
   <sca:property xmi:id="_UlBV8G7oEfCMvPfoQdvhqA" name="BW.MODULE.VERSION" type="XMLSchema:string" scalable="true"/>
   <sca:property xmi:id="_UlFAUG7oEfCMvPfoQdvhqA" name="BW.MODULE.NAME" type="XMLSchema:string" scalable="true"/>
   <sca:component xmi:id="_z8k3EHKrEfCdg-1QLechIQ" name="Componentprova" compositeext:version="1.0.0.qualifier">
-    <scaext:implementation xsi:type="BW:BWComponentImplementation" xmi:id="_z8k3EXKrEfCdg-1QLechIQ" processName="ordersmanagement.module.prova"/>
+    <scaext:implementation xsi:type="BW:BWComponentImplementation" xmi:id="_z8k3EXKrEfCdg-1QLechIQ" processName="ordersmanagement.module.prova" autoStart="false"/>
+  </sca:component>
+  <sca:component xmi:id="_KSWpkHOZEfCTiqoEwB6vow" name="Componentorders" compositeext:version="1.0.0.qualifier">
+    <scaext:implementation xsi:type="BW:BWComponentImplementation" xmi:id="_KSWpkXOZEfCTiqoEwB6vow" processName="ordersmanagement.module.orders"/>
+    <sca:service xmi:id="_KSWpknOZEfCTiqoEwB6vow" name="orders">
+      <sca:interface.wsdl xmi:id="_KSWpk3OZEfCTiqoEwB6vow" interface="http://xmlns.example.com/20250807161650PLT#wsdl.interface(orders)" scaext:wsdlLocation="../Processes/ordersmanagement/module/orders.bwp"/>
+    </sca:service>
   </sca:component>
 </sca:composite>

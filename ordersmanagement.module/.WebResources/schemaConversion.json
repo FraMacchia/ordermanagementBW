@@ -1,0 +1,5 @@
+{"records": [{
+    "jsonSchemaLocation": "/ordersmanagement.module/Service Descriptors/ordersmanagement.module.orders-orders.json",
+    "conversionType": "linked",
+    "xsdSchemaTargetNamespace": "http://www.example.org/prova1"
+}]}
