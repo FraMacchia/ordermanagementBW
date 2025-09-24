@@ -837,7 +837,7 @@
             name="JDBCQuery-input" sca-bpel:internal="true"/>
         <bpws:variable element="ns5:resultSet" name="JDBCQuery" sca-bpel:internal="true"/>
         <bpws:variable element="ns3:ActivityErrorData"
-            name="_error_JDBCQuery" sca-bpel:internal="true"/>
+            name="_error_quer" sca-bpel:internal="true"/>
         <bpws:variable element="ns:ErrorReport" name="_error" sca-bpel:internal="true"/>
         <bpws:variable element="ns6:jdbcQueryActivityInput"
             name="JDBCQuery1-input" sca-bpel:internal="true"/>
@@ -886,6 +886,8 @@
                 <tibex:activityExtension inputVariable="JDBCQuery-input"
                     name="JDBCQuery" outputVariable="JDBCQuery"
                     tibex:xpdlId="dcdb334e-68cb-4d23-9324-d133a982ae5b" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions">
+                    <bpws:documentation>Chiamata alla tabella COMPANY per cercare una corrispondenza, &#xd;
+dando in input il nome della COMPAGNIA e la CITTA'.</bpws:documentation>
                     <bpws:targets>
                         <bpws:target linkName="StartToJDBCQuery"/>
                     </bpws:targets>
@@ -950,6 +952,9 @@
                     inputVariable="JDBCQuery1-input" name="JDBCQuery1"
                     outputVariable="JDBCQuery1"
                     tibex:xpdlId="e4f16d6e-77ae-48a5-9b60-b58a4a4d8ac2" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions">
+                    <bpws:documentation>Chiamata alla tabella ITEMS, nel caso in cui sia stata trovata una&#xd;
+corrispondenza per la compagnia, per recuperare gli ordini&#xd;
+associati a tale compagnia.</bpws:documentation>
                     <bpws:targets>
                         <bpws:target linkName="JDBCQueryToJDBCQuery1"/>
                     </bpws:targets>
@@ -964,7 +969,7 @@
                     </bpws:sources>
                     <tibex:inputBindings>
                         <tibex:inputBinding
-                            expression="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xa;&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; xmlns:tns2=&quot;http://www.tibco.com/namespaces/tnt/plugins/jdbc+e4f16d6e-77ae-48a5-9b60-b58a4a4d8ac2+input&quot; xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot; version=&quot;2.0&quot;>&lt;xsl:param name=&quot;JDBCQuery&quot;/>&lt;xsl:template name=&quot;JDBCQuery1-input&quot; match=&quot;/&quot;>&lt;tns2:jdbcQueryActivityInput>&lt;Parameter>&lt;xsl:choose>&lt;xsl:when test=&quot;exists($JDBCQuery/Record/id)&quot;>&lt;xsl:value-of select=&quot;$JDBCQuery/Record/id&quot;/>&lt;/xsl:when>&lt;xsl:otherwise>&lt;xsl:attribute name=&quot;xsi:nil&quot;>true&lt;/xsl:attribute>&lt;/xsl:otherwise>&lt;/xsl:choose>&lt;/Parameter>&lt;/tns2:jdbcQueryActivityInput>&lt;/xsl:template>&lt;/xsl:stylesheet>" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xslt1.0"/>
+                            expression="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xa;&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; xmlns:tns2=&quot;http://www.tibco.com/namespaces/tnt/plugins/jdbc+e4f16d6e-77ae-48a5-9b60-b58a4a4d8ac2+input&quot; xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot; version=&quot;2.0&quot;>&#xa;    &lt;xsl:param name=&quot;JDBCQuery&quot;/>&#xa;    &lt;xsl:template name=&quot;JDBCQuery1-input&quot; match=&quot;/&quot;>&#xa;        &lt;tns2:jdbcQueryActivityInput>&#xa;            &lt;Parameter>&#xa;                &lt;xsl:choose>&#xa;                    &lt;xsl:when test=&quot;exists($JDBCQuery/Record/id)&quot;>&#xa;                        &lt;xsl:value-of select=&quot;$JDBCQuery/Record/id&quot;/>&#xa;                    &lt;/xsl:when>&#xa;                    &lt;xsl:otherwise>&#xa;                        &lt;xsl:attribute name=&quot;xsi:nil&quot;>true&lt;/xsl:attribute>&#xa;                    &lt;/xsl:otherwise>&#xa;                &lt;/xsl:choose>&#xa;            &lt;/Parameter>&#xa;        &lt;/tns2:jdbcQueryActivityInput>&#xa;    &lt;/xsl:template>&#xa;&lt;/xsl:stylesheet>" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xslt1.0"/>
                     </tibex:inputBindings>
                     <tibex:config>
                         <bwext:BWActivity
@@ -1076,7 +1081,7 @@
                     </bpws:sources>
                     <tibex:inputBindings>
                         <tibex:inputBinding
-                            expression="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xa;&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; xmlns:tns1=&quot;http://www.example.org/prova1&quot; version=&quot;2.0&quot;>&lt;xsl:param name=&quot;Start&quot;/>&lt;xsl:param name=&quot;JDBCQuery&quot;/>&lt;xsl:param name=&quot;JDBCQuery1&quot;/>&lt;xsl:template name=&quot;var_response&quot; match=&quot;/&quot;>&lt;tns1:Response>&lt;tns1:status>&lt;xsl:value-of select=&quot;&amp;quot;OK&amp;quot;&quot;/>&lt;/tns1:status>&lt;tns1:message>&lt;xsl:value-of select=&quot;&amp;quot;Company found&amp;quot;&quot;/>&lt;/tns1:message>&lt;xsl:if test=&quot;$JDBCQuery/Record/company&quot;>&lt;tns1:company>&lt;xsl:value-of select=&quot;$JDBCQuery/Record/company&quot;/>&lt;/tns1:company>&lt;/xsl:if>&lt;xsl:if test=&quot;$Start/tns1:country&quot;>&lt;tns1:country>&lt;xsl:value-of select=&quot;$Start/tns1:country&quot;/>&lt;/tns1:country>&lt;/xsl:if>&lt;xsl:if test=&quot;$JDBCQuery/Record/city&quot;>&lt;tns1:city>&lt;xsl:value-of select=&quot;$JDBCQuery/Record/city&quot;/>&lt;/tns1:city>&lt;/xsl:if>&lt;xsl:for-each select=&quot;$JDBCQuery1/Record&quot;>&lt;tns1:orders>&lt;tns1:id>&lt;xsl:value-of select=&quot;id&quot;/>&lt;/tns1:id>&lt;tns1:type>&lt;xsl:value-of select=&quot;type&quot;/>&lt;/tns1:type>&lt;tns1:name>&lt;xsl:value-of select=&quot;name&quot;/>&lt;/tns1:name>&lt;tns1:qty>&lt;xsl:value-of select=&quot;qty&quot;/>&lt;/tns1:qty>&lt;/tns1:orders>&lt;/xsl:for-each>&lt;/tns1:Response>&lt;/xsl:template>&lt;/xsl:stylesheet>" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xslt1.0"/>
+                            expression="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xa;&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; xmlns:tns1=&quot;http://www.example.org/prova1&quot; version=&quot;2.0&quot;>&#xa;    &lt;xsl:param name=&quot;Start&quot;/>&#xa;    &lt;xsl:param name=&quot;JDBCQuery&quot;/>&#xa;    &lt;xsl:param name=&quot;JDBCQuery1&quot;/>&#xa;    &lt;xsl:template name=&quot;var_response&quot; match=&quot;/&quot;>&#xa;        &lt;tns1:Response>&#xa;            &lt;tns1:status>&#xa;                &lt;xsl:value-of select=&quot;&amp;quot;OK&amp;quot;&quot;/>&#xa;            &lt;/tns1:status>&#xa;            &lt;tns1:message>&#xa;                &lt;xsl:value-of select=&quot;&amp;quot;Company found&amp;quot;&quot;/>&#xa;            &lt;/tns1:message>&#xa;            &lt;xsl:if test=&quot;$JDBCQuery/Record/company&quot;>&#xa;                &lt;tns1:company>&#xa;                    &lt;xsl:value-of select=&quot;$JDBCQuery/Record/company&quot;/>&#xa;                &lt;/tns1:company>&#xa;            &lt;/xsl:if>&#xa;            &lt;xsl:if test=&quot;$Start/tns1:country&quot;>&#xa;                &lt;tns1:country>&#xa;                    &lt;xsl:value-of select=&quot;$Start/tns1:country&quot;/>&#xa;                &lt;/tns1:country>&#xa;            &lt;/xsl:if>&#xa;            &lt;xsl:if test=&quot;$JDBCQuery/Record/city&quot;>&#xa;                &lt;tns1:city>&#xa;                    &lt;xsl:value-of select=&quot;$JDBCQuery/Record/city&quot;/>&#xa;                &lt;/tns1:city>&#xa;            &lt;/xsl:if>&#xa;            &lt;xsl:for-each select=&quot;$JDBCQuery1/Record&quot;>&#xa;                &lt;tns1:orders>&#xa;                    &lt;tns1:id>&#xa;                        &lt;xsl:value-of select=&quot;id&quot;/>&#xa;                    &lt;/tns1:id>&#xa;                    &lt;tns1:type>&#xa;                        &lt;xsl:value-of select=&quot;type&quot;/>&#xa;                    &lt;/tns1:type>&#xa;                    &lt;tns1:name>&#xa;                        &lt;xsl:value-of select=&quot;name&quot;/>&#xa;                    &lt;/tns1:name>&#xa;                    &lt;tns1:qty>&#xa;                        &lt;xsl:value-of select=&quot;qty&quot;/>&#xa;                    &lt;/tns1:qty>&#xa;                &lt;/tns1:orders>&#xa;            &lt;/xsl:for-each>&#xa;        &lt;/tns1:Response>&#xa;    &lt;/xsl:template>&#xa;&lt;/xsl:stylesheet>" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xslt1.0"/>
                     </tibex:inputBindings>
                     <tibex:config>
                         <bwext:BWActivity

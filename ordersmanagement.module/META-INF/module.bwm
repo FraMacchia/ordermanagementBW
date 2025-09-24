@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<sca:composite xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:BW="http://xsd.tns.tibco.com/amf/models/sca/implementationtype/BW" xmlns:XMLSchema="http://www.w3.org/2001/XMLSchema" xmlns:compositeext="http://schemas.tibco.com/amx/3.0/compositeext" xmlns:rest="http://xsd.tns.tibco.com/bw/models/binding/rest" xmlns:sca="http://www.osoa.org/xmlns/sca/1.0" xmlns:scact="http://xsd.tns.tibco.com/amf/models/sca/componentType" xmlns:scaext="http://xsd.tns.tibco.com/amf/models/sca/extensions" xmi:id="_SneEIG7oEfCMvPfoQdvhqA" targetNamespace="http://tns.tibco.com/bw/composite/ordersmanagement.module" name="ordersmanagement.module" compositeext:version="1.0.0" compositeext:formatVersion="2">
+<sca:composite xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:BW="http://xsd.tns.tibco.com/amf/models/sca/implementationtype/BW" xmlns:XMLSchema="http://www.w3.org/2001/XMLSchema" xmlns:axis2="http://xsd.tns.tibco.com/bw/models/binding/soap/axis2" xmlns:compositeext="http://schemas.tibco.com/amx/3.0/compositeext" xmlns:rest="http://xsd.tns.tibco.com/bw/models/binding/rest" xmlns:sca="http://www.osoa.org/xmlns/sca/1.0" xmlns:scact="http://xsd.tns.tibco.com/amf/models/sca/componentType" xmlns:scaext="http://xsd.tns.tibco.com/amf/models/sca/extensions" xmlns:wsdl_1758706530884="http://www.example.org/wsdl/1758706530884" xmi:id="_SneEIG7oEfCMvPfoQdvhqA" targetNamespace="http://tns.tibco.com/bw/composite/ordersmanagement.module" name="ordersmanagement.module" compositeext:version="1.0.0" compositeext:formatVersion="2">
   <sca:service xmi:id="_KSWplHOZEfCTiqoEwB6vow" name="orders" promote="Componentorders/orders">
     <sca:interface.wsdl xmi:id="_KSXQoXOZEfCTiqoEwB6vow" interface="http://xmlns.example.com/20250807161650PLT#wsdl.interface(orders)" scaext:wsdlLocation="../Processes/ordersmanagement/module/orders.bwp"/>
     <scaext:binding xsi:type="rest:RestServiceBinding" xmi:id="_KSXQonOZEfCTiqoEwB6vow" name="RestService" path="/orders" docBasePath="http://localhost:7777/ordersmanagement.module" docResourcePath="orders" basePath="/" connector="ordersmanagement.module.orders" structuredData="true" technologyVersion="2.0" implementation="Service Descriptors/ordersmanagement.module.orders-orders.json">
@@ -11,6 +11,27 @@
       <advancedConfig xmi:id="_KSXQo3OZEfCTiqoEwB6vow" blockingQueueSize="8192"/>
     </scaext:binding>
     <scact:bindingAdjunct xmi:id="_KSX3sXOZEfCTiqoEwB6vow" bindingName="RestService"/>
+  </sca:service>
+  <sca:service xmi:id="_H7g_EJkqEfCH148neMTNXw" name="SOAP_service" promote="ComponentSOAP_service/SOAP_service">
+    <sca:interface.wsdl xmi:id="_H7z6AJkqEfCH148neMTNXw" interface="http://www.example.org/wsdl/1758706530884#wsdl.interface(SOAP_service)" scaext:wsdlLocation="../Service%20Descriptors/SOAP_service.wsdl"/>
+    <scaext:binding xsi:type="axis2:SOAPServiceBinding" xmi:id="_gbeF0Jk1EfCH148neMTNXw" name="SOAPServiceBinding" targetNamespace="http://www.tibco.com/c33a6dd14a6b4fbda6e351840c69e0f1/SOAPServiceBinding" portTypeQName="wsdl_1758706530884:SOAP_service" transportBindingType="HTTP" attachmentStyle="SwA" modelVersion="1.2.0" portTypeWSDLLocation="platform:/resource/ordersmanagement.module/Service%20Descriptors/SOAP_service.wsdl">
+      <bindingType xmi:id="_gbi-UJk1EfCH148neMTNXw"/>
+      <inboundConfiguration xsi:type="axis2:HttpTransportConfiguration" xmi:id="_FOqVQJlAEfCH148neMTNXw" endpointURI="/SOAPServiceBinding/sOAP_service/" httpConnector="ordersmanagement.module.orders"/>
+      <operationConfiguration xmi:id="_gbi-UZk1EfCH148neMTNXw" operationName="operation" action="operation" actionNeeded="true">
+        <bindingType xmi:id="_gbi-Upk1EfCH148neMTNXw"/>
+        <messageConfiguration xmi:id="_gbi-U5k1EfCH148neMTNXw" messageQName="wsdl_1758706530884:operationRequest" wsdlLocation="platform:/resource/ordersmanagement.module/Service%20Descriptors/SOAP_service.wsdl">
+          <messagePartConfigurations xsi:type="axis2:BodyPartConfiguration" xmi:id="_gbi-VJk1EfCH148neMTNXw" partName="parameters" partElementName="wsdl_1758706530884:operationRequest"/>
+        </messageConfiguration>
+        <messageConfiguration xmi:id="_gbi-VZk1EfCH148neMTNXw" messageQName="wsdl_1758706530884:operationResponse" messageDirection="OUTPUT" wsdlLocation="platform:/resource/ordersmanagement.module/Service%20Descriptors/SOAP_service.wsdl">
+          <messagePartConfigurations xsi:type="axis2:BodyPartConfiguration" xmi:id="_gbi-Vpk1EfCH148neMTNXw" partName="parameters" partElementName="wsdl_1758706530884:operationResponse"/>
+        </messageConfiguration>
+        <context xmi:id="_gbi-V5k1EfCH148neMTNXw">
+          <inputMapping xmi:id="_gbi-WJk1EfCH148neMTNXw"/>
+          <outputMapping xmi:id="_gbi-WZk1EfCH148neMTNXw" direction="OUTPUT"/>
+        </context>
+      </operationConfiguration>
+    </scaext:binding>
+    <scact:bindingAdjunct xmi:id="_gbjlYJk1EfCH148neMTNXw" bindingName="SOAPServiceBinding"/>
   </sca:service>
   <sca:property xmi:id="_Ukjb4G7oEfCMvPfoQdvhqA" name="BW.DEPLOYMENTUNIT.TYPE" type="XMLSchema:string" scalable="true"/>
   <sca:property xmi:id="_UkubAG7oEfCMvPfoQdvhqA" name="BW.APPNODE.NAME" type="XMLSchema:string" scalable="true"/>
@@ -28,6 +49,12 @@
     <scaext:implementation xsi:type="BW:BWComponentImplementation" xmi:id="_KSWpkXOZEfCTiqoEwB6vow" processName="ordersmanagement.module.REST_service"/>
     <sca:service xmi:id="_KSWpknOZEfCTiqoEwB6vow" name="orders">
       <sca:interface.wsdl xmi:id="_KSWpk3OZEfCTiqoEwB6vow" interface="http://xmlns.example.com/20250807161650PLT#wsdl.interface(orders)" scaext:wsdlLocation="../Processes/ordersmanagement/module/orders.bwp"/>
+    </sca:service>
+  </sca:component>
+  <sca:component xmi:id="_v_u7YJkpEfCH148neMTNXw" name="ComponentSOAP_service" compositeext:version="1.0.0.qualifier">
+    <scaext:implementation xsi:type="BW:BWComponentImplementation" xmi:id="_v_u7YZkpEfCH148neMTNXw" processName="ordersmanagement.module.SOAP_service"/>
+    <sca:service xmi:id="_H7ctoJkqEfCH148neMTNXw" name="SOAP_service">
+      <sca:interface.wsdl xmi:id="_H7dUsJkqEfCH148neMTNXw" interface="http://www.example.org/wsdl/1758706530884#wsdl.interface(SOAP_service)" scaext:wsdlLocation="../Service%20Descriptors/SOAP_service.wsdl"/>
     </sca:service>
   </sca:component>
 </sca:composite>
