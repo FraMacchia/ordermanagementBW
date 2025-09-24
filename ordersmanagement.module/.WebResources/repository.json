@@ -4,8 +4,14 @@
         "items": [],
         "url": "https://integration.cloud.tibco.com:443"
     }],
-    "resources": [{
-        "location": "Service Descriptors/ordersmanagement.module.orders-orders.json",
-        "type": "generated"
-    }]
+    "resources": [
+        {
+            "location": "Service Descriptors/ordersmanagement.module.orders-orders.json",
+            "type": "generated"
+        },
+        {
+            "location": "Service Descriptors/ordersmanagement.module.REST_service-orders.json",
+            "type": "generated"
+        }
+    ]
 }

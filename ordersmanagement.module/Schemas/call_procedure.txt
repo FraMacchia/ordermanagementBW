@@ -1,0 +1,1 @@
+concat("CALL test.add_customer(", $post/item/tns5:Customer/tns5:name, "," ,$post/item/tns5:Customer/tns5:surname, "," ,$post/item/tns5:Customer/tns5:phoneNumber, ",",$post/item/tns5:Customer/tns5:tierDescription, ",",string($post/item/tns5:Customer/tns5:createDate),")")

@@ -25,7 +25,7 @@
     <scaext:implementation xsi:type="BW:BWComponentImplementation" xmi:id="_z8k3EXKrEfCdg-1QLechIQ" processName="ordersmanagement.module.prova" autoStart="false"/>
   </sca:component>
   <sca:component xmi:id="_KSWpkHOZEfCTiqoEwB6vow" name="Componentorders" compositeext:version="1.0.0.qualifier">
-    <scaext:implementation xsi:type="BW:BWComponentImplementation" xmi:id="_KSWpkXOZEfCTiqoEwB6vow" processName="ordersmanagement.module.orders"/>
+    <scaext:implementation xsi:type="BW:BWComponentImplementation" xmi:id="_KSWpkXOZEfCTiqoEwB6vow" processName="ordersmanagement.module.REST_service"/>
     <sca:service xmi:id="_KSWpknOZEfCTiqoEwB6vow" name="orders">
       <sca:interface.wsdl xmi:id="_KSWpk3OZEfCTiqoEwB6vow" interface="http://xmlns.example.com/20250807161650PLT#wsdl.interface(orders)" scaext:wsdlLocation="../Processes/ordersmanagement/module/orders.bwp"/>
     </sca:service>
